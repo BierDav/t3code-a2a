@@ -1,0 +1,60 @@
+# t3code-a2a configuration. Pass with `t3code-a2a -c config.toml serve` or
+# T3CODE_A2A_CONFIG. Every key is optional unless noted; environment variables
+# (T3CODE_A2A_*) override the file, see README.md.
+
+[server]
+# Address and port to listen on. Use the host's VPN address (e.g. NetBird) to
+# keep the server off other networks.
+bind = "127.0.0.1"
+port = 8765
+# The URL clients use; it goes into the agent card.
+public_url = "http://127.0.0.1:8765"
+# Required: a file holding the inbound bearer token (at least 16 characters).
+auth_token_file = "~/.config/t3code-a2a/bearer-token"
+# Answer message/send right away even if the client asked to block.
+force_return_immediately = true
+# Task folders, the T3 credential and the SQLite state. Default:
+# ~/Library/Application Support/t3code-a2a (macOS), $XDG_STATE_HOME/t3code-a2a.
+# state_dir = "~/Library/Application Support/t3code-a2a"
+
+[t3]
+# T3 Code's outside-agents MCP endpoint (Settings -> Sharing & access -> MCP URL).
+mcp_url = "http://127.0.0.1:3773/mcp"
+# credentials_file = "~/Library/Application Support/t3code-a2a/t3-credentials.json"
+# T3 project the threads run in (t3_project_list); empty: a new Scratch folder per thread.
+project_id = ""
+# Permission mode of launched threads. It cannot exceed the access level the
+# sign-in was approved with: Supervised = "approval-required".
+runtime_mode = "approval-required"
+title_prefix = "A2A: "
+# placement_profile = "default"   # used when no model is chosen
+wait_timeout_ms = 30000
+poll_interval_s = 5
+# Also hand incoming files to T3 as attachments (they are always saved to the
+# task folder and listed in the prompt).
+use_attachments = false
+
+[models]
+# Clients pick a model with message metadata {"model": "<id>"}; ids not listed
+# here are rejected. Without models, T3's default model (or placement_profile) is used.
+default = "opus"
+
+[models.allowed.opus]
+instanceId = "claudeAgent"
+model = "claude-opus-5-5"
+
+[models.allowed.codex]
+instanceId = "codex"
+model = "gpt-6.2-sol"
+options = { reasoningEffort = "high" }
+
+[prompt]
+# Put in front of every task.
+prefix = ""
+# A string.Template file; placeholders: $prefix $task $attachments $input_dir
+# $output_dir $task_dir $output_note $follow_up.
+# template_file = "~/.config/t3code-a2a/prompt.txt"
+
+[files]
+max_input_bytes = 52428800
+max_artifact_bytes = 52428800

@@ -1,0 +1,41 @@
+[project]
+name = "t3code-a2a"
+version = "0.1.0"
+description = "Expose T3 Code as an A2A (Agent2Agent 1.0) agent through T3's outside-agents MCP server"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "a2a-sdk[http-server,sqlite]>=1.4,<2",
+  "httpx>=0.27",
+  "uvicorn>=0.30",
+]
+
+[project.scripts]
+t3code-a2a = "t3code_a2a.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "pytest-asyncio>=0.24",
+  "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/t3code_a2a"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = ["smoke: end-to-end test against the real local T3 Code (needs T3CODE_A2A_SMOKE=1)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
