@@ -27,7 +27,9 @@ project_id = ""
 # sign-in was approved with: Supervised = "approval-required".
 runtime_mode = "approval-required"
 title_prefix = "A2A: "
-# placement_profile = "default"   # used when no model is chosen
+# A T3 placement profile (id or label) used when the client names no model
+# and models.default is unset: T3 picks the model and account.
+# placement_profile = "default"
 wait_timeout_ms = 30000
 poll_interval_s = 5
 # Also hand incoming files to T3 as attachments (they are always saved to the
@@ -39,14 +41,17 @@ use_attachments = false
 # here are rejected. Without models, T3's default model (or placement_profile) is used.
 default = "opus"
 
+# Values as T3's orchestrator_capabilities lists them: instance id, model id
+# and options as [{ id, value }].
 [models.allowed.opus]
 instanceId = "claudeAgent"
 model = "claude-opus-5-5"
+options = [{ id = "effort", value = "high" }]
 
 [models.allowed.codex]
 instanceId = "codex"
 model = "gpt-6.2-sol"
-options = { reasoningEffort = "high" }
+options = [{ id = "reasoningEffort", value = "high" }]
 
 [prompt]
 # Put in front of every task.
