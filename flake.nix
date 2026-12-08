@@ -38,6 +38,8 @@
             [
               py.a2a-sdk
               py.httpx
+              # a2a-sdk imports it; nixpkgs' a2a-sdk does not declare it.
+              py.packaging
               py.uvicorn
             ]
             ++ py.a2a-sdk.optional-dependencies.http-server
@@ -48,7 +50,12 @@
           ];
           # The end-to-end smoke test needs a running T3 Code; it skips itself.
           env.OTEL_INSTRUMENTATION_A2A_SDK_ENABLED = "false";
-          pythonImportsCheck = [ "t3code_a2a" ];
+          # The server module imports all of a2a-sdk's server side; pytest
+          # would hide a missing runtime dependency it brings along itself.
+          pythonImportsCheck = [
+            "t3code_a2a"
+            "t3code_a2a.app"
+          ];
           # The program that listens: a host firewall that allows programs by
           # path (macOS's application firewall) has to allow this interpreter.
           passthru.interpreter = py.python.interpreter;
