@@ -49,6 +49,9 @@
           # The end-to-end smoke test needs a running T3 Code; it skips itself.
           env.OTEL_INSTRUMENTATION_A2A_SDK_ENABLED = "false";
           pythonImportsCheck = [ "t3code_a2a" ];
+          # The program that listens: a host firewall that allows programs by
+          # path (macOS's application firewall) has to allow this interpreter.
+          passthru.interpreter = py.python.interpreter;
           meta = {
             description = pyproject.project.description;
             mainProgram = "t3code-a2a";
